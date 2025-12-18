@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
 function App() {
+  const [input, setInput] = useState("");
+  const [submittedText, setSubmittedText] = useState("");
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      setSubmittedText(input);
+      setInput("");
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <input
+        type="text"
+        className="input-box"
+        placeholder="Type and press Enter"
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        onKeyDown={handleKeyDown}
+      />
+
+      {submittedText && (
+        <p className="output">You typed: {submittedText}</p>
+      )}
     </div>
   );
 }
